@@ -1,0 +1,24 @@
+﻿[Unit]
+Description=Multi-Tier Python Backend Web Application
+After=network.target mariadb.service
+Requires=mariadb.service
+
+[Service]
+Type=simple
+User=webapp
+Group=webapp
+WorkingDirectory=/var/www/webapp
+EnvironmentFile=/var/www/webapp/.env
+ExecStart=/usr/bin/python3 /var/www/webapp/app.py
+
+Restart=always
+RestartSec=3
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/www/webapp/data /var/log/webapp
+
+[Install]
+WantedBy=multi-user.target
